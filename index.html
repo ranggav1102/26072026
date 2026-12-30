@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Only You, Always You ♡</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <!-- INTRO -->
+    <section class="intro-screen" id="intro">
+        <div class="intro-card">
+            <div class="intro-heart">♡</div>
+            <h1>Only You, Always You</h1>
+            <p>Siapa yang sedang membuka halaman ini?</p>
+            <input type="text" id="nama" placeholder="Masukkan nama kamu..." autocomplete="off">
+            <button onclick="periksaNama()">Masuk ♡</button>
+        </div>
+    </section>
+
+    <!-- ERROR -->
+    <section class="error-screen" id="error">
+        <div class="error-content">
+            <h1>Kamu bukan orangnya.</h1>
+            <p>Halaman ini bukan untuk kamu.</p>
+        </div>
+    </section>
+
+    <div id="rainContainer"></div>
+
+    <!-- LOADING -->
+    <section class="loading-screen" id="loadingScreen">
+        <div class="loading-card">
+            <div class="loading-heart">♡</div>
+            <h2>Haii cantiknya aku 💗</h2>
+            <p id="percentage">0%</p>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHATSAPP CHAT -->
+    <section class="chat-screen" id="chatScreen">
+        <div class="phone">
+
+            <div class="chat-header">
+                <div class="chat-avatar">❤️</div>
+
+                <div class="chat-contact">
+                    <h3>Rangga ♡</h3>
+                    <span>online</span>
+                </div>
+
+                <div class="chat-header-actions">
+                    <button class="header-action" aria-label="Video call">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M15 10l5-3v10l-5-3v3H3V7h12v3z"/>
+                        </svg>
+                    </button>
+
+                    <button class="header-action" aria-label="Voice call">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.2 1z"/>
+                        </svg>
+                    </button>
+
+                    <button class="header-action more-action" aria-label="More options">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="5" r="1.8"/>
+                            <circle cx="12" cy="12" r="1.8"/>
+                            <circle cx="12" cy="19" r="1.8"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-body" id="chatBody">
+                <div class="date-separator">
+                    <span>Today</span>
+                </div>
+
+                <div class="message-row" id="harveyMessage">
+                    <div class="message-bubble">
+                        <img src="IMG/WhatsApp Image 2026-12-27 at 10.40.15.jpeg" alt="Harvey">
+                        <p>Harvey</p>
+                        <span class="message-time">12:00</span>
+                    </div>
+                </div>
+
+                <div class="message-row" id="secondMessage">
+                    <div class="message-bubble">
+                        <img src="IMG/WhatsApp Image 2026-12-27 at 10.41.05.jpeg" alt="Nobody knows what I see">
+                        <p>Nobody knows what I see</p>
+                        <span class="message-time">12:00</span>
+                    </div>
+                </div>
+
+                <div class="message-row" id="thirdMessage">
+                    <div class="message-bubble">
+                        <img src="IMG/WhatsApp Image 2026-12-27 at 10.47.33.jpeg" alt="Nobody knows I'm waiting">
+                        <p>Nobody knows I'm waiting</p>
+                        <span class="message-time">12:00</span>
+                    </div>
+                </div>
+
+                <div class="message-row" id="fourthMessage">
+                    <div class="message-bubble">
+                        <img src="IMG/WhatsApp Image 2026-12-27 at 10.48.16.jpeg" alt="Waiting for you to call">
+                        <p>Waiting for you to call</p>
+                        <span class="message-time">12:00</span>
+                    </div>
+                </div>
+
+                <div class="message-row" id="fifthMessage">
+                    <div class="message-bubble">
+                        <img src="IMG/WhatsApp Image 2026-12-27 at 10.40.44.jpeg" alt="Harvey">
+                        <p>Harvey</p>
+                        <span class="message-time">12:00</span>
+                    </div>
+                </div>
+
+                <div class="message-row" id="sixthMessage">
+                    <div class="message-bubble">
+                        <img src="IMG/WhatsApp Image 2026-12-27 at 10.40.54.jpeg" alt="Nobody knows what I see">
+                        <p>Nobody knows what I see</p>
+                        <span class="message-time">12:00</span>
+                    </div>
+                </div>
+
+                <div class="message-row" id="seventhMessage">
+                    <div class="message-bubble">
+                        <img src="IMG/WhatsApp Image 2026-12-27 at 10.46.46.jpeg" alt="Everyone thinks I'm crazy">
+                        <p>Everyone thinks I'm crazy</p>
+                        <span class="message-time">12:00</span>
+                    </div>
+                </div>
+
+                <div class="message-row" id="eighthMessage">
+                    <div class="message-bubble">
+                        <img src="IMG/WhatsApp Image 2026-12-27 at 10.45.59.jpeg" alt="Crazy for you, oh boy">
+                        <p>Crazy for you, oh boy</p>
+                        <span class="message-time">12:00</span>
+                    </div>
+                </div>
+
+                <div class="typing-message" id="typingMessage">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <div class="chat-input">
+                    <button class="footer-icon" aria-label="Stiker">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 12V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/>
+                            <path d="M20 12h-5a2 2 0 0 0-2 2v5"/>
+                            <path d="M20 12l-7 7"/>
+                            <circle cx="9" cy="9" r="1"/>
+                            <circle cx="15" cy="9" r="1"/>
+                        </svg>
+                    </button>
+
+                    <span class="chat-placeholder">Ketik pesan</span>
+
+                    <button class="footer-icon" aria-label="File">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21.5 11.5 12 21a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>
+                        </svg>
+                    </button>
+
+                    <button class="footer-icon" aria-label="Kamera">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+                            <circle cx="12" cy="13" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <button class="mic-button" aria-label="Mikrofon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="9" y="2" width="6" height="13" rx="3"/>
+                        <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="loveContainer"></div>
+
+        <button class="play-fallback" id="playFallback" onclick="putarLagu()">
+            Putar lagu ♡
+        </button>
+    </section>
+
+    <!-- PROFILE TRANSITION -->
+    <section class="profile-overlay" id="profileOverlay">
+        <div class="moving-love" id="movingLove">❤️</div>
+
+        <div class="final-content" id="finalContent">
+            <div class="couple-title">
+                <span>Rangga</span>
+                <span class="title-heart" id="titleHeart">❤️</span>
+                <span>Saskia</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROCK PAPER SCISSORS GAME -->
+    <section class="game-page" id="gamePage">
+        <div class="game-heading">
+            <div class="game-couple-title">
+                <span>Rangga</span>
+                <span>❤️</span>
+                <span>Saskia</span>
+            </div>
+
+            <p class="game-subtitle">A little game for us ♡</p>
+        </div>
+
+        <div class="game-container">
+            <div class="score-board">
+                <div class="score-card">
+                    <div class="score-avatar">🤍</div>
+                    <h3>Rangga</h3>
+                    <p class="score-number" id="ranggaScore">0</p>
+                </div>
+
+                <div class="score-divider">VS</div>
+
+                <div class="score-card">
+                    <div class="score-avatar">🌷</div>
+                    <h3>Saskia</h3>
+                    <p class="score-number" id="saskiaScore">0</p>
+                </div>
+            </div>
+
+            <div class="streak-section">
+                <p>Menang 3 kali berturut-turut untuk membuka halaman selanjutnya</p>
+
+                <div class="streak-count" id="streakCount">0 / 3</div>
+
+                <div class="streak-bars">
+                    <span class="streak-bar" id="streak1"></span>
+                    <span class="streak-bar" id="streak2"></span>
+                    <span class="streak-bar" id="streak3"></span>
+                </div>
+            </div>
+
+            <div class="game-arena" id="gameArena">
+                <div class="player-choice">
+                    <span class="choice-label">Rangga</span>
+                    <div class="choice-display" id="ranggaChoice">?</div>
+                </div>
+
+                <div class="versus-text">VS</div>
+
+                <div class="player-choice">
+                    <span class="choice-label">Saskia</span>
+                    <div class="choice-display" id="saskiaChoice">?</div>
+                </div>
+            </div>
+
+            <h3 class="game-result" id="gameResult">
+                Pilih salah satu untuk mulai bermain!
+            </h3>
+
+            <p class="game-description" id="gameDescription">
+                Buktikan kalau kamu bisa mengalahkan Rangga ♡
+            </p>
+
+            <div class="choice-buttons">
+                <button class="choice-button" onclick="mainGame('batu')">
+                    <span>✊</span>
+                    <small>Batu</small>
+                </button>
+
+                <button class="choice-button" onclick="mainGame('gunting')">
+                    <span>✌️</span>
+                    <small>Gunting</small>
+                </button>
+
+                <button class="choice-button" onclick="mainGame('kertas')">
+                    <span>✋</span>
+                    <small>Kertas</small>
+                </button>
+            </div>
+
+            <p class="game-note">Kamu harus menang 3 kali berturut-turut ya ♡</p>
+        </div>
+    </section>
+
+    <!-- BOOK -->
+    <section class="book-page" id="bookPage">
+
+        <div class="book-instruction" id="bookInstruction">
+            Buka bukunya sayanggg 💗
+            <span>Hehehe, ada sesuatu buat kamu nihh</span>
+        </div>
+
+        <div class="book-container" id="bookContainer">
+            <div class="book" id="book">
+
+                <div class="book-back-cover"></div>
+                <div class="book-end-cover" id="bookEndCover"></div>
+
+                <div class="book-pages" id="bookPages">
+
+                    <!-- HALAMAN 01 - 02 -->
+                    <div class="flip-sheet" data-sheet="0">
+
+                        <div class="paper-face paper-front">
+                            <div class="paper-content">
+                                <span class="paper-number">01</span>
+                                <h2>Saskia Yulia Andriani</h2>
+                                <p>
+                                    Aku ga pernah kepikiran buat punya pacar.
+                                    Tapi ternyata, sekarang aku punya kamu.
+                                    Seseorang yang akhirnya aku pilih untuk menjadi
+                                    pasangan dan teman berbagi cerita.
+
+                                    <br><br>
+
+                                    Dulu, waktu aku mengungkapkan perasaanku,
+                                    aku ga berharap terlalu banyak. Tapi sekarang,
+                                    setelah kamu hadir di hidupku, aku sadar kalau
+                                    aku ga mau kehilangan kamu.
+
+                                    <br><br>
+
+                                    You are my everything, sayang. 💗
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="paper-face paper-back">
+                            <div class="paper-content">
+                                <span class="paper-number">02</span>
+                                <h2>Tentang Kamu</h2>
+                                <p>
+                                    Kamu adalah salah satu hal paling berharga
+                                    dalam hidupku. Mungkin itu juga alasan kenapa
+                                    terkadang aku merasa cemburu saat melihatmu
+                                    dekat dengan orang lain.
+
+                                    <br><br>
+
+                                    Bukan karena aku ga percaya sama kamu,
+                                    tapi karena aku terlalu takut kehilangan
+                                    seseorang yang begitu aku sayangi.
+
+                                    <br><br>
+
+                                    Hehehe, maaf ya kalau aku masih sering cemburu.
+                                    Makasih sudah mau menerima aku dan tetap
+                                    memilih untuk bersama aku. 💗
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- HALAMAN 03 - 04 -->
+                    <div class="flip-sheet" data-sheet="1">
+
+                        <div class="paper-face paper-front">
+                            <div class="paper-content">
+                                <span class="paper-number">03</span>
+                                <h2>Terima Kasih</h2>
+                                <p>
+                                    Makasih sudah selalu ada buat aku.
+                                    Sudah mau bantuin aku saat aku butuh bantuan,
+                                    mengingatkan bahkan marah ketika aku salah,
+                                    dan selalu khawatir saat aku sedang sakit.
+
+                                    <br><br>
+
+                                    Mungkin hal-hal itu terlihat sederhana,
+                                    tapi buat aku semuanya punya arti yang besar.
+                                    Aku bersyukur bisa punya seseorang seperti kamu.
+
+                                    <br><br>
+
+                                    Makasih untuk semuanya, sayang.
+                                    I Love You So Much. 💗
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="paper-face paper-back">
+                            <div class="paper-content">
+                                <span class="paper-number">04</span>
+                                <h2>Harapanku</h2>
+                                <p>
+                                    Aku berharap kita bisa terus bersama,
+                                    melewati banyak hal, tumbuh menjadi lebih dewasa,
+                                    dan saling menguatkan dalam keadaan apa pun.
+
+                                    <br><br>
+
+                                    Aku ingin suatu hari nanti kita bisa berdiri
+                                    berdampingan sebagai sepasang suami istri,
+                                    membangun rumah kecil yang penuh cinta,
+                                    dan menjalani hidup bahagia bersama.
+
+                                    <br><br>
+
+                                    Semoga semua harapan itu bisa kita wujudkan
+                                    berdua ya, sayang. 💗
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- HALAMAN 05 - 06 -->
+                    <div class="flip-sheet" data-sheet="2">
+
+                        <div class="paper-face paper-front">
+                            <div class="paper-content">
+                                <span class="paper-number">05</span>
+                                <h2>Untuk Kita</h2>
+                                <p>
+                                    Maaf ya kalau selama ini kita masih sering
+                                    berantem. Maaf kalau terkadang sikapku bikin
+                                    kamu kehilangan mood, atau aku terlalu sering
+                                    meminta waktumu.
+
+                                    <br><br>
+
+                                    Sejujurnya, aku cuma ingin menghabiskan
+                                    banyak waktu sama kamu. Kadang aku terlalu
+                                    ingin dekat sampai lupa kalau kamu juga punya
+                                    kesibukan dan hal-hal yang harus kamu lakukan.
+
+                                    <br><br>
+
+                                    Aku masih belajar menjadi pasangan yang
+                                    lebih baik buat kamu. Semoga ke depannya
+                                    kita bisa terus bersama, saling mengerti,
+                                    dan saling menjaga ya, cantik. 💗
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="paper-face paper-back">
+                            <div class="paper-content">
+                                <span class="paper-number">06</span>
+                                <h2>Selalu Kamu</h2>
+                                <p>
+                                    Aku sadar kalau sampai sekarang aku masih
+                                    belum bisa menjadi cowok yang baik buat kamu.
+                                    Masih banyak kekuranganku yang mungkin tanpa
+                                    sadar membuatmu kecewa atau lelah menghadapi
+                                    sikapku.
+
+                                    <br><br>
+
+                                    Akhir-akhir ini aku merasa kamu sedikit berubah,
+                                    seolah-olah sedang berusaha menjauh dariku.
+                                    Jujur, aku takut kehilangan kamu. Aku ga tahu
+                                    apa yang sedang kamu rasakan, tapi aku harap
+                                    kamu ga benar-benar pergi meninggalkan aku.
+
+                                    <br><br>
+
+                                    Aku akan tetap menunggu sampai kamu kembali
+                                    menjadi kekasihku seperti dulu. Aku masih ingin
+                                    memperbaiki semuanya, belajar menjadi lebih baik,
+                                    dan kembali menjalani hari-hari bersama kamu.
+
+                                    <br><br>
+
+                                    Karena sampai sekarang, orang yang masih ingin
+                                    aku pilih tetap kamu. 💗
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- HALAMAN 07 - 08 -->
+                    <div class="flip-sheet" data-sheet="3">
+
+                        <div class="paper-face paper-front">
+                            <div class="paper-content final-paper saskia-paper">
+                                <span class="paper-number">07</span>
+                                <h2>Untuk Saskia</h2>
+
+                                <p>
+                                    26 · 7 · 2026
+                                    <br><br>
+
+                                    Dari sinilah cerita kita dimulai.
+                                    Aku serius ketika aku bilang aku cinta kamu.
+                                    Jadi, aku harap kamu juga masih mau menulis
+                                    cerita ini bersamaku, agar kisah kita terus
+                                    berlanjut dan tidak berakhir sampai di sini.
+
+                                    <br><br>
+
+                                    Aku ingin kita terus punya halaman baru
+                                    untuk diisi dengan cerita dan kenangan
+                                    yang kita buat bersama. 💗
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="paper-face paper-back">
+                            <div class="paper-content final-paper">
+                                <span class="paper-number">08</span>
+                                <div class="final-paper-heart">♡</div>
+                                <h2>Halaman Terakhir</h2>
+
+                                <p>
+                                    Buku ini mungkin sudah sampai di halaman
+                                    terakhir, tetapi bukan berarti cerita kita
+                                    juga harus berakhir di sini.
+
+                                    <br><br>
+
+                                    Masih banyak hal yang belum kita coba bersama,
+                                    tempat-tempat yang belum kita kunjungi,
+                                    dan kenangan indah yang masih ingin aku
+                                    ciptakan bersamamu.
+
+                                    <br><br>
+
+                                    Aku berharap setelah halaman ini, kita masih
+                                    punya banyak kesempatan untuk menulis cerita
+                                    baru. Aku ingin terus mengenalmu, tumbuh
+                                    bersamamu, dan melewati setiap perjalanan
+                                    hidup denganmu.
+
+                                    <br><br>
+
+                                    Karena bagiku, kamu bukan sekadar bagian
+                                    dari sebuah cerita. Kamu adalah seseorang
+                                    yang masih ingin aku jadikan bagian
+                                    dari masa depanku.
+
+                                    <br><br>
+
+                                    Tertanda,
+                                    <br><br>
+                                    Cowokmu, Rangga. 💗
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SAMPUL DEPAN -->
+                <div class="book-cover" id="bookCover">
+                    <div class="book-cover-content">
+                        <h2>Our Little Story</h2>
+                    </div>
+                </div>
+
+                <div class="book-spine"></div>
+            </div>
+        </div>
+
+        <div class="book-navigation" id="bookNavigation">
+            <button class="page-button" id="previousPage" onclick="halamanSebelumnya()" aria-label="Halaman sebelumnya">
+                ‹
+            </button>
+
+            <span class="page-indicator" id="pageIndicator">Sampul — 01</span>
+
+            <button class="page-button" id="nextPageButton" onclick="halamanBerikutnya()" aria-label="Halaman berikutnya">
+                ›
+            </button>
+        </div>
+
+    </section>
+
+    <!-- AUDIO PERTAMA -->
+    <audio id="harveyAudio" preload="auto">
+        <source src="MUSIC/Edit - Harvey - hers.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- AUDIO KEDUA: AKAN LOOP TERUS -->
+    <audio id="secondAudio" preload="auto" loop>
+        <source src="MUSIC/this is what falling in love feels like【Kiichan】and JVKE duet.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>
